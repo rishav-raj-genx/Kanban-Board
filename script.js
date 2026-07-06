@@ -5,6 +5,7 @@ const columnSelect = document.getElementById('card-column');
 const columns = document.querySelectorAll('.column');
 
 let cards = [];
+let draggedCardId = null;
 
 function saveCards() {
   localStorage.setItem('kanbanCards', JSON.stringify(cards));
@@ -21,13 +22,24 @@ function loadCards() {
 
 function createCardElement(card) {
   const cardEl = document.createElement('div');
-  cardEl.className = 'card';
+  cardEl.className = `card card-${card.column}`;
   cardEl.draggable = true;
   cardEl.dataset.id = card.id;
   cardEl.textContent = card.title;
 
   cardEl.addEventListener('dragstart', (event) => {
+    draggedCardId = card.id;
     event.dataTransfer.setData('text/plain', card.id);
+  });
+
+  cardEl.addEventListener('dragend', () => {
+    draggedCardId = null;
+    document.querySelectorAll('.card').forEach((el) => {
+      el.classList.remove('drop-target-todo', 'drop-target-in-progress', 'drop-target-done');
+    });
+    columns.forEach((column) => {
+      column.classList.remove('drag-over');
+    });
   });
 
   return cardEl;
@@ -73,10 +85,24 @@ columns.forEach((column) => {
   column.addEventListener('dragover', (event) => {
     event.preventDefault();
     column.classList.add('drag-over');
+
+    if (draggedCardId) {
+      const draggedCard = document.querySelector(`.card[data-id="${draggedCardId}"]`);
+      if (draggedCard) {
+        draggedCard.classList.remove('drop-target-todo', 'drop-target-in-progress', 'drop-target-done');
+        draggedCard.classList.add(`drop-target-${column.dataset.column}`);
+      }
+    }
   });
 
   column.addEventListener('dragleave', () => {
     column.classList.remove('drag-over');
+    if (draggedCardId) {
+      const draggedCard = document.querySelector(`.card[data-id="${draggedCardId}"]`);
+      if (draggedCard) {
+        draggedCard.classList.remove('drop-target-todo', 'drop-target-in-progress', 'drop-target-done');
+      }
+    }
   });
 
   column.addEventListener('drop', (event) => {

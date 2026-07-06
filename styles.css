@@ -1,8 +1,8 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f3f6fb;
-  color: #333;
+  background: #121212;
+  color: #e5e7eb;
 }
 
 .app {
@@ -14,6 +14,7 @@ body {
 h1 {
   text-align: center;
   margin-bottom: 20px;
+  color: #f8fafc;
 }
 
 .card-form {
@@ -29,22 +30,28 @@ h1 {
   padding: 10px;
   font-size: 16px;
   width: 200px;
-  border: 1px solid #ccc;
+  border: 1px solid #374151;
   border-radius: 4px;
+  background: #1f2937;
+  color: #f8fafc;
+}
+
+.card-form input::placeholder {
+  color: #9ca3af;
 }
 
 .card-form button {
   padding: 10px 18px;
   font-size: 16px;
   border: none;
-  background: #3b82f6;
+  background: #0545ce;
   color: white;
   border-radius: 4px;
   cursor: pointer;
 }
 
 .card-form button:hover {
-  background: #2563eb;
+  background: #1d4ed8;
 }
 
 .board {
@@ -54,10 +61,27 @@ h1 {
 }
 
 .column {
-  background: white;
+  background: #1f2937;
   border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   padding: 16px;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.column[data-column="todo"] {
+  background: #111827;
+  border-color: #2563eb;
+}
+
+.column[data-column="in-progress"] {
+  background: #141b2f;
+  border-color: #f59e0b;
+}
+
+.column[data-column="done"] {
+  background: #112f22;
+  border-color: #16a34a;
 }
 
 .column h2 {
@@ -65,6 +89,7 @@ h1 {
   margin-bottom: 14px;
   font-size: 18px;
   text-align: center;
+  color: #e5e7eb;
 }
 
 .card-list {
@@ -74,22 +99,60 @@ h1 {
   gap: 12px;
   padding: 6px;
   border-radius: 8px;
-  background: #f7f9fe;
+  background: #111827;
+}
+
+.column.drag-over .card-list {
+  background: #1f2937;
 }
 
 .card {
-  background: white;
+  background: #1f2937;
   border-radius: 10px;
   padding: 14px;
   cursor: grab;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-  border-left: 5px solid #3b82f6;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  border-left: 6px solid #3b82f6;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  color: #e5e7eb;
 }
 
 .card:active {
   cursor: grabbing;
 }
 
-.column.drag-over .card-list {
-  background: #e0efff;
+.card.card-todo {
+  border-left-color: #60a5fa;
+}
+
+.card.card-in-progress {
+  border-left-color: #fbbf24;
+}
+
+.card.card-done {
+  border-left-color: #4ade80;
+}
+
+.card.drop-target-todo {
+  background: #1e3a8a;
+}
+
+.card.drop-target-in-progress {
+  background: #78350f;
+}
+
+.card.drop-target-done {
+  background: #064e3b;
+}
+
+.column.drag-over[data-column="todo"] .card-list {
+  background: #1e40af;
+}
+
+.column.drag-over[data-column="in-progress"] .card-list {
+  background: #92400e;
+}
+
+.column.drag-over[data-column="done"] .card-list {
+  background: #065f46;
 }
